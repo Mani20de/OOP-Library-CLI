@@ -11,7 +11,11 @@ The program simulates a very small library system where a user can:
 - return a book
 - see which books they currently have
 
-It runs in the terminal and uses a simple command interface.
+## How it works
+
+When the program starts, it asks for the user's name.  
+The user can then interact with the library through simple commands (list, borrow, return, etc.).
+Borrowed books are tracked for that user during the session.
 
 ## Commands
 
