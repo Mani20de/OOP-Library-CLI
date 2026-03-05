@@ -38,14 +38,14 @@ class Library:
         
     def borrow_book(self, title):
         for book in self.books:
-            if book.title == title:
+            if book.title.lower() == title.lower():
                 return book.borrow()
         print("Book not found in library")
         return False
         
     def return_book(self, title):
         for book in self.books:
-            if book.title == title :  
+            if book.title.lower() == title.lower():  
                 return book.return_book()
         print("Book not found in the Library!")
         return False
@@ -58,7 +58,7 @@ class User :
     def borrow_from_library(self, library, title):
         if library.borrow_book(title):
             for book in library.books:
-                if book.title == title:
+                if book.title.lower() == title.lower():
                     if book not in self.borrowed_books:
                         self.borrowed_books.append(book)
                     return
@@ -92,7 +92,11 @@ if __name__ == "__main__":
 
     print("\n--- Creating a user and testing borrow ---")
 
-    user = User("Mani")
+    name = input("Your name: ").strip()
+    if not name:
+        name = "Guest"
+    user = User(name)
+    print(f"Hi {user.name}!")
     print("\nSimple Library CLI")
     print("commands : help, list, my, borrow, return, exit\n")
 
@@ -100,10 +104,10 @@ if __name__ == "__main__":
         try:
             cmd = input("> ").strip().lower()
         except (EOFError, KeyboardInterrupt):
-            print("\nBye.")
+            print(f"\nBye {user.name}!.")
             break
         if cmd in ("exit", "quit"):
-            print("Bye.")
+            print(f"Bye {user.name}!")
             break
         elif cmd == "help":
             print("help   -> Show Commends")
@@ -123,13 +127,13 @@ if __name__ == "__main__":
             print(f"Library: {library.name}")
             print(f"Total books: {len(library.books)}")
         elif cmd == "borrow":
-            title = input("Title to borrow: ").strip()
+            title = input("Title to borrow: ").strip().lower()
             if not title:
                 print("Title can't be empty!")
             else:
                 user.borrow_from_library(library, title)
         elif cmd =="return":
-            title = input("Title to return: "). strip()
+            title = input("Title to return: ").strip().lower()
             if not title:
                 print("Title can't be empty!")
             else:
